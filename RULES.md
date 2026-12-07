@@ -11,10 +11,13 @@ Severity / Severidad: `BLOCKER` (must pass) · `MAJOR` (must pass) · `MINOR` (f
 
 - [ ] All links work, no `404`, no `#` placeholders / Todos los enlaces funcionan, sin `404` ni `#` de relleno
 - [ ] All forms submit, validate and show success/error feedback / Todos los formularios envían, validan y muestran éxito/error
+- [ ] Form error states: inline per-field messages, input preserved, server/network errors handled / Estados de error en formularios: mensajes por campo, datos conservados, errores de servidor/red gestionados
+- [ ] Loading states on every async action (spinner/skeleton, button disabled, no double submit) / Estados de carga en toda acción asíncrona (spinner/skeleton, botón deshabilitado, sin doble envío)
 - [ ] Triggered emails arrive (check spam) / Los correos disparados llegan (revisar spam)
 - [ ] Search, filters, pagination and checkout work end-to-end / Búsqueda, filtros, paginación y checkout funcionan de punta a punta
 - [ ] 404, 500 and maintenance pages exist and are styled / Existen 404, 500 y mantenimiento, y están estilizadas
 - [ ] Old URLs have `301` redirects to their new location / URLs antiguas con redirección `301` a su nueva ubicación
+- [ ] Forms redirect to a thank-you page and the conversion event fires there / Tras enviar el formulario hay página de gracias y se dispara el evento de conversión
 - [ ] Third-party embeds (maps, video, widgets) load correctly / Embeds externos cargan correctamente
 
 ## 2. SEO — `MAJOR`
@@ -24,9 +27,14 @@ Severity / Severidad: `BLOCKER` (must pass) · `MAJOR` (must pass) · `MINOR` (f
 - [ ] `sitemap.xml` generated and submitted / `sitemap.xml` generado y enviado
 - [ ] `robots.txt` allows public crawling and blocks staging / `robots.txt` permite páginas públicas y bloquea staging
 - [ ] Canonical URLs set, no duplicate content / URLs canónicas sin contenido duplicado
-- [ ] Open Graph + Twitter Card render correctly / Open Graph + Twitter Card se renderizan bien
+- [ ] Open Graph + Twitter Card render correctly, `og:image` 1200×630 per key page / Open Graph + Twitter Card se renderizan bien, `og:image` 1200×630 por página clave
 - [ ] Structured data (Schema.org) validates without errors / Datos estructurados validan sin errores
 - [ ] No leftover `noindex` tags from staging / Sin `noindex` residuales del staging
+- [ ] Google Search Console verified, sitemap submitted / Google Search Console verificada y sitemap enviado
+- [ ] Bing Webmaster Tools verified, sitemap submitted / Bing Webmaster Tools verificado y sitemap enviado
+- [ ] One page per search intent, no keyword cannibalization / Una página por intención de búsqueda, sin canibalización de palabras clave
+- [ ] Logical internal link hierarchy, every page reachable in ≤3 clicks / Jerarquía de enlaces internos lógica, toda página a ≤3 clics
+- [ ] Clean, readable URLs (no unnecessary parameters or IDs) / URLs limpias y legibles (sin parámetros ni IDs innecesarios)
 - [ ] Images have descriptive `alt` attributes / Imágenes con `alt` descriptivos
 
 ## 3. Performance ⚡ — `MAJOR`
@@ -42,6 +50,7 @@ Severity / Severidad: `BLOCKER` (must pass) · `MAJOR` (must pass) · `MINOR` (f
 ## 4. Security 🔒 — `BLOCKER`
 
 - [ ] HTTPS everywhere, valid certificate, no mixed content / HTTPS en todo, certificado válido, sin contenido mixto
+- [ ] TLS certificate with auto-renewal and expiry alerts / Certificado TLS con renovación automática y avisos de caducidad
 - [ ] HSTS header enabled / HSTS habilitado
 - [ ] Headers set: `Content-Security-Policy`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy` / Cabeceras de seguridad configuradas
 - [ ] No secrets, API keys or tokens in repo or client bundle / Sin secretos ni tokens en el repo ni en el bundle
@@ -71,6 +80,8 @@ Severity / Severidad: `BLOCKER` (must pass) · `MAJOR` (must pass) · `MINOR` (f
 ## 7. Responsive & Browsers 📱 — `MAJOR`
 
 - [ ] Layout verified at 320 / 375 / 768 / 1024 / 1440 / 1920 px / Layout verificado a 320/375/768/1024/1440/1920 px
+- [ ] Primary CTA visible above the fold on desktop and mobile / CTA principal visible sin hacer scroll en escritorio y móvil
+- [ ] Long/landing pages have a sticky mobile CTA that doesn't cover content / Páginas largas o landings con CTA fijo en móvil que no tapa contenido
 - [ ] Tested on iOS Safari + Chrome and Android Chrome / Probado en iOS Safari + Chrome y Android Chrome
 - [ ] Latest Chrome, Firefox, Safari and Edge / Últimos Chrome, Firefox, Safari y Edge
 - [ ] Touch targets ≥ 44×44 px, no horizontal scroll / Objetos táctiles ≥ 44×44 px, sin scroll horizontal
@@ -81,8 +92,11 @@ Severity / Severidad: `BLOCKER` (must pass) · `MAJOR` (must pass) · `MINOR` (f
 - [ ] Zero typos, correct language variant (es-ES/es-MX, en-US/en-GB) / Cero erratas, variante de idioma correcta
 - [ ] No placeholder or lorem ipsum text / Sin textos de relleno
 - [ ] Images not distorted, correct attribution / Imágenes sin deformar y con atribución
-- [ ] Favicon, app icons, `apple-touch-icon`, `og:image` present / Favicon, iconos, `apple-touch-icon`, `og:image` presentes
+- [ ] Full favicon set: `favicon.ico`, SVG/PNG 32px, `apple-touch-icon` 180px, `site.webmanifest` icons 192/512 / Set completo de favicon: `favicon.ico`, SVG/PNG 32px, `apple-touch-icon` 180px, iconos 192/512 en `site.webmanifest`
 - [ ] Contact info, address, phone and social links are real and current / Contacto y redes reales y actualizados
+- [ ] Phone and email are tappable on mobile (`tel:` / `mailto:`) / Teléfono y correo tocables en móvil (`tel:` / `mailto:`)
+- [ ] Social icons link to real, current accounts (no `#`) / Iconos de redes enlazan a cuentas reales y actualizadas (sin `#`)
+- [ ] No test content, dummy data or staging records left in production / Sin contenido de prueba ni datos dummy en producción
 
 ## 9. Analytics, Monitoring & Ops 📊 — `MAJOR`
 
@@ -97,6 +111,7 @@ Severity / Severidad: `BLOCKER` (must pass) · `MAJOR` (must pass) · `MINOR` (f
 ## 10. Deployment & Domain 🌐 — `BLOCKER`
 
 - [ ] DNS records correct (A/AAAA/CNAME), TTL propagated / Registros DNS correctos y TTL propagado
+- [ ] Single canonical domain version (www/non-www), the others `301` to it / Una sola versión del dominio (www/no-www), las demás con `301`
 - [ ] Domain not expiring soon, auto-renew on / Dominio sin vencer pronto, renovación automática activa
 - [ ] CDN configured, cache purged / CDN configurado y caché purgada
 - [ ] Production config verified (correct DB, no test keys) / Configuración de producción verificada
